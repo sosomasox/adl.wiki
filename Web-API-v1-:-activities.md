@@ -129,7 +129,7 @@ curl http://localhost:3001/api/v1/activites/going_out
 
 ### リクエストの例
 **説明**
-クエリパラメータである **_date_** によって指定された特定の日付に対する行動データを返す
+クエリパラメータである **_"date"_** によって指定された特定の日付に対する行動データを返す
 
 ```
 curl http://localhost:3001/api/v1/activites/going_out/date/2021-01-01
