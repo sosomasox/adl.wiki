@@ -89,7 +89,7 @@ POST http://endpoint/api/v1/activities
 ### リクエストボディの例
 ```
 {
-  "
+
 }
 ```
 
