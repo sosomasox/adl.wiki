@@ -173,12 +173,20 @@ POST http://endpoint/api/v1/activities
 
 | リクエストパラメータ | 必須 | 説明 |
 |:---:|:---:|:---:|
-| **uid**       | 必須  |  |
-| **activity**  | 必須  |  |
-| **time**      | 必須  |  |
-| **count**     | 必須  |  |
-| **date**      | 必須  |  |
-| **timestamp** | 必須  |  |
+| **uid**       | 必須  | ユーザID |
+| **activity**  | 必須  | 検出した宅内行動 |
+| **time**      | 必須  | 宅内行動の累計動作時間 |
+| **count**     | 必須  | 宅内行動の累計動作回数 |
+| **date**      | 必須  | 宅内行動を検出した日付 |
+| **timestamp** | 必須  | 宅内行動の |
+
+
+| timestampのパラメータ | 必須 | 説明 |
+|:---:|:---:|:---:|
+| **start** | 必須  | 動作開始時刻 |
+| **end**   | 必須  | 動作終了時刻 |
+| **time**  | 必須  | 動作時間 |
+
 
 
 ### リクエストボディの例
@@ -210,13 +218,17 @@ curl -X POST -H "Content-Type: application/json" -d '{"uid": 1000, "date": "2021
 
 
 ## コメントの更新
-下記に示すエンドポイントに対して**PUTメソッド**を送ることで、 **_"_id"_** パラメータによって指定された宅内行動に関する行動データを更新することができる
+下記に示すエンドポイントに対して**PUTメソッド**を送ることで、 **_"\_id"_** パラメータによって指定された宅内行動に関する行動データを更新することができる
 
 
 ### エンドポイントの形式
 ```
 PUT http://endpoint/api/v1/activities/id/[_id]
 ```
+
+| リソースパラメータ | 必須 | 説明 |
+|:---:|:---:|:---:|
+| **_id** | 必須  | 宅内行動に関する行動データにつけられている固有のID |
 
 | リクエストパラメータ | 必須 | 説明 |
 |:---:|:---:|:---:|
@@ -231,14 +243,11 @@ PUT http://endpoint/api/v1/activities/id/[_id]
 ### リクエストボディの例
 ```
 {
-  "_id": "6058b5a2bb145019f89e3c10",
-
-  ],
   "uid": 1000,
   "activity": "watching_tv",
   "time": 19800,
   "count": 2,
-  "date": "2021-01-01"
+  "date": "2021-01-01",
   "timestamp": [
     {
       "start": "07:30:00",
@@ -257,7 +266,7 @@ PUT http://endpoint/api/v1/activities/id/[_id]
 
 ### リクエストの例
 ```
-curl -X PUT http://localhost:3001/api/v1/activities/6058b5a2bb145019f89e3c10
+curl -X PUT -H "Content-Type: application/json" -d '{"uid": 1000, "activity": "watching_tv", "time": 19800, "count": 2, "date": "2021-01-01", "timestamp": [{"start": "07:30:00", "end": "09:00:00", "time": 9000}, {"start": "09:00:00", "end": "12:00:00", "time": 10800}]}' http://localhost:3001/api/v1/activities/6058b5a2bb145019f89e3c10
 ```
 
 
@@ -266,14 +275,28 @@ curl -X PUT http://localhost:3001/api/v1/activities/6058b5a2bb145019f89e3c10
 
 
 ## コメントの削除
-下記に示すエンドポイントに対して**DELETEメソッド**を送ることで **_"comment-id"_** パラメータによって指定された特定のコメントを削除することができる
+下記に示すエンドポイントに対して**DELETEメソッド**を送ることで、**_"\_id"_** パラメータによって指定された宅内行動に関する行動データを削除することができる
 
 
 ### エンドポイントの形式
 ```
-DELETE https://commpost.on-going.jp/api/v1/comments/[comment-id]
+DELETE http://endpoint/api/v1/activities/id/[_id]
 ```
 
 | リソースパラメータ | 必須 | 説明 |
 |:---:|:---:|:---:|
-| **comment-id** | 必須  | コメントにつけられている固有のID |
+| **_id** | 必須  | 宅内行動に関する行動データにつけられている固有のID |
+
+
+### リクエストの例
+```
+curl -X DELETE http://localhost:3001/api/v1/activities/id/6058b7e0bb145019f89e3c12
+```
+
+
+### レスポンスの例
+```
+{
+  "message": "Success!"
+}
+```
