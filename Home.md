@@ -1,4 +1,4 @@
-以下は本プログラムが提供するWeb APIのエンドポイントの詳細を記載したページのリンクです。
+以下は本プログラムが提供するWeb APIのエンドポイントの詳細を記載したページリンクです。
 
 - [/supports](https://github.com/sosomasox/adl/wiki/Web-API-v1-:-supports)
 
