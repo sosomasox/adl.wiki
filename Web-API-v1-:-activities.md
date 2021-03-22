@@ -30,7 +30,68 @@ curl http://localhost:3001/api/v1/activites
 
 ### レスポンスの例
 ```
-
+[
+  {
+    "_id": "6058b561bb145019f89e3c0e",
+    "timestamp": [
+      {
+        "_id": "6058b561bb145019f89e3c0f",
+        "start": "09:53:18",
+        "end": "11:05:19",
+        "time": 4321
+      }
+    ],
+    "uid": 1000,
+    "activity": "going_out",
+    "time": 4321,
+    "count": 1,
+    "date": "2021-01-01"
+  },
+  {
+    "_id": "6058b5a2bb145019f89e3c10",
+    "timestamp": [
+      {
+        "_id": "6058b5a2bb145019f89e3c11",
+        "start": "07:30:00",
+        "end": "09:00:00",
+        "time": 9000
+      }
+    ],
+    "uid": 1000,
+    "activity": "watching_tv",
+    "time": 9000,
+    "count": 1,
+    "date": "2021-01-01"
+  },
+  {
+    "_id": "6058b7e0bb145019f89e3c12",
+    "timestamp": [
+      {
+        "_id": "6058b7e0bb145019f89e3c13",
+        "start": "08:39:33",
+        "end": "10:30:35",
+        "time": 6662
+      },
+      {
+        "_id": "6058b7e0bb145019f89e3c14",
+        "start": "10:30:56",
+        "end": "10:47:14",
+        "time": 978
+      },
+      {
+        "_id": "6058b7e0bb145019f89e3c15",
+        "start": "12:29:16",
+        "end": "16:22:38",
+        "time": 14002
+      }
+    ],
+    "uid": 1000,
+    "activity": "going_out",
+    "time": 21642,
+    "count": 3,
+    "date": "2021-01-02"
+  }
+]
 ```
 
 
@@ -39,13 +100,30 @@ curl http://localhost:3001/api/v1/activites
 リソースパラメータである **_"activity"_** によって指定された特定の宅内行動に対する行動データを返す
 
 ```
-curl https://localhost:3001/api/v1/activites/going_out
+curl http://localhost:3001/api/v1/activites/going_out
 ```
 
 
 ### レスポンスの例
 ```
-
+[
+  {
+    "_id": "6058b561bb145019f89e3c0e",
+    "timestamp": [
+      {
+        "_id": "6058b561bb145019f89e3c0f",
+        "start": "09:53:18",
+        "end": "11:05:19",
+        "time": 4321
+      }
+    ],
+    "uid": 1000,
+    "activity": "going_out",
+    "time": 4321,
+    "count": 1,
+    "date": "2021-01-01"
+  }
+]
 ```
 
 
@@ -54,13 +132,30 @@ curl https://localhost:3001/api/v1/activites/going_out
 クエリパラメータである **_article_id_** に対応する記事に対して投稿された全てのコメントを返す
 
 ```
-curl https://localhost:3001/api/v1/activites/going_out/date/2021-01-01
+curl http://localhost:3001/api/v1/activites/going_out/date/2021-01-01
 ```
 
 
 ### レスポンスの例
 ```
-
+[
+  {
+    "_id": "6058b561bb145019f89e3c0e",
+    "timestamp": [
+      {
+        "_id": "6058b561bb145019f89e3c0f",
+        "start": "09:53:18",
+        "end": "11:05:19",
+        "time": 4321
+      }
+    ],
+    "uid": 1000,
+    "activity": "going_out",
+    "time": 4321,
+    "count": 1,
+    "date": "2021-01-01"
+  }
+]
 ```
 
 
@@ -89,14 +184,24 @@ POST http://endpoint/api/v1/activities
 ### リクエストボディの例
 ```
 {
-
+  "uid": 1000,
+  "date": "2021-01-02",
+  "activity": "watching_tv",
+  "time": 10800, "count": 1,
+  "timestamp": [
+    {
+      "start": "09:00:00",
+      "end": "12:00:00",
+      "time": 10800
+    }
+  ]
 }
 ```
 
 
 ### リクエストの例
 ```
-curl -X POST -H "Content-Type: application/json" -d '{"uid": 1000, "activity": "going_out", "time": 4321, "count": 1, "date": "2020-01-02", "timestamp": [{"start": "09:53:18", "end": "11:05:19", "time": 4321}]}' http://localhost:3001/api/v1/activities
+curl -X POST -H "Content-Type: application/json" -d '{"uid": 1000, "date": "2021-01-02", "activity": "watching_tv", "time": 10800, "count": 1, "timestamp": [{"start": "09:00:00", "end": "12:00:00", "time": 10800}]}' http://localhost:3001/api/v1/activities
 ```
 
 &nbsp;
