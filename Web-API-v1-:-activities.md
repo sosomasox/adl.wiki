@@ -1,4 +1,4 @@
-## 検出したたくない行動に関する行動データの取得
+## 検出した宅内行動に関する行動データの取得
 下記に示すエンドポイントに対して**GETメソッド**を送ることで、宅内センシングシステムが検出した宅内行動に関する行動データを取得することができる
 
 エンドポイントのリソースパラメータである **_"activity"_** を指定することで特定の宅内行動に対する行動データを取得することができる
@@ -21,10 +21,10 @@ GET http://endpoint/api/v1/activites/[activity]/date/[date]
 
 ### リクエストの例
 **説明**
-投稿された全てのコメントを返す
+すべての行動データを返す
 
 ```
-GET https://commpost.on-going.jp/api/v1/comments
+curl http://localhost:3001/api/v1/activites
 ```
 
 
@@ -36,10 +36,10 @@ GET https://commpost.on-going.jp/api/v1/comments
 
 ### リクエストの例
 **説明**
-リソースパラメータである **_"comment-id"_** によって指定された特定のコメントを返す
+リソースパラメータである **_"activity"_** によって指定された特定の宅内行動に対する行動データを返す
 
 ```
-GET https://commpost.on-going.jp/api/v1/comments/5f23a447acf80d00061228f4
+curl https://localhost:3001/api/v1/activites/going_out
 ```
 
 
@@ -54,7 +54,7 @@ GET https://commpost.on-going.jp/api/v1/comments/5f23a447acf80d00061228f4
 クエリパラメータである **_article_id_** に対応する記事に対して投稿された全てのコメントを返す
 
 ```
-GET https://commpost.on-going.jp/api/v1/comments?article_id=e2be5aaa0ae44e507d4d8cd36adc4981935a8534f3ef37ec3827f1bfeb62c59a
+curl https://localhost:3001/api/v1/activites/going_out/date/2021-01-01
 ```
 
 
