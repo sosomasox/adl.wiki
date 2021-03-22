@@ -1,4 +1,4 @@
-## コメントの取得
+## 検出可能な宅内行動の取得
 下記に示すエンドポイントに対して**GETメソッド**を送ることで宅内センシングシステムが検出可能な行動を取得することができる
 
 
@@ -22,9 +22,14 @@ GET http://localhost:3001/api/v1/supports
   {
     "supports": [
       "going_out",
-      "going_out",
-      "going_out",
-    [
+      "eating",
+      "watching_tv",
+      "toilet",
+      "sleeping",
+      "using_water",
+      "bathing"
+    ],
+    "_id": "601104c3466f63da01783f2"
   }
 ]
 ```
