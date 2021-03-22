@@ -204,26 +204,28 @@ POST http://endpoint/api/v1/activities
 curl -X POST -H "Content-Type: application/json" -d '{"uid": 1000, "date": "2021-01-02", "activity": "watching_tv", "time": 10800, "count": 1, "timestamp": [{"start": "09:00:00", "end": "12:00:00", "time": 10800}]}' http://localhost:3001/api/v1/activities
 ```
 
+
 &nbsp;
 
 
-
 ## コメントの更新
-下記に示すエンドポイントに対して**PUTメソッド**を送ることで **_comment-id_** パラメータによって指定された特定のコメントを更新することができる
+下記に示すエンドポイントに対して**PUTメソッド**を送ることで、 **__id_** パラメータによって指定された特定のコメントを更新することができる
 
+下記に示すエンドポイントに対して**POSTメソッド**を送ることで、宅内センシングシステムが検出した宅内行動に関する行動データを作成することができる
 
 ### エンドポイントの形式
 ```
-PUT https://commpost.on-going.jp/api/v1/comments/[comment-id]
+PUT http://endpoint/api/v1/activities/id/[_id]
 ```
 
 | リクエストパラメータ | 必須 | 説明 |
 |:---:|:---:|:---:|
-| **article_id**  | 必須  | 記事につけられている固有のID |
-| **article_url**  | 必須  | 記事のURL |
-| **poster_name** | 必須  | 投稿者の名前 |
-| **text**        | 必須  | コメントの内容 |
-| **date**        | 省略可  | 投稿した時刻 |
+| **uid**       | 必須  |  |
+| **activity**  | 必須  |  |
+| **time**      | 必須  |  |
+| **count**     | 必須  |  |
+| **date**      | 必須  |  |
+| **timestamp** | 必須  |  |
 
 
 ### リクエストボディの例
