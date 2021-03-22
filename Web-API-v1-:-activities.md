@@ -67,35 +67,37 @@ curl https://localhost:3001/api/v1/activites/going_out/date/2021-01-01
 &nbsp;
 
 
-## コメントの投稿
-下記に示すエンドポイントに対して**POSTメソッド**を送ることでコメントを投稿することができる
+## 検出した宅内行動に関する行動データの作成
+下記に示すエンドポイントに対して**POSTメソッド**を送ることで、宅内センシングシステムが検出した宅内行動に関する行動データを作成することができる
 
 
 ### エンドポイントの形式
 ```
-POST https://commpost.on-going.jp/api/v1/comments
+POST http://endpoint/api/v1/activities
 ```
 
 | リクエストパラメータ | 必須 | 説明 |
 |:---:|:---:|:---:|
-| **article_id**  | 必須  | 記事につけられている固有のID |
-| **article_url**  | 必須  | 記事のURL |
-| **poster_name** | 必須  | 投稿者の名前 |
-| **text**        | 必須  | コメントの内容 |
-| **date**        | 省略可  | 投稿した時刻 |
+| **uid**       | 必須  |  |
+| **activity**  | 必須  |  |
+| **time**      | 必須  |  |
+| **count**     | 必須  |  |
+| **date**      | 必須  |  |
+| **timestamp** | 必須  |  |
 
 
 ### リクエストボディの例
 ```
 {
-  "article_id": "e2be5aaa0ae44e507d4d8cd36adc4981935a8534f3ef37ec3827f1bfeb62c59a",
-  "article_url": "https://commpost.on-going.jp/",
-  "poster_name": "Tester",
-  "text": "Test"
+  "
 }
 ```
 
 
+### リクエストの例
+```
+curl -X POST -H "Content-Type: application/json" -d '{"uid": 1000, "activity": "going_out", "time": 4321, "count": 1, "date": "2020-01-02", "timestamp": [{"start": "09:53:18", "end": "11:05:19", "time": 4321}]}' http://localhost:3001/api/v1/activities
+```
 
 &nbsp;
 
