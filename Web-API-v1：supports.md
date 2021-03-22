@@ -110,3 +110,11 @@ DELETE http://endpoint/api/v1/supports/id/[_id]
 ```
 curl -XDELETE http://endpoint/api/v1/supports/id/601104c3466f63da01783f2
 ```
+
+
+### レスポンスの例
+```
+{
+  "message": "Success!"
+}
+```
