@@ -66,7 +66,7 @@ POST http://endpoint/api/v1/supports
 
 ### リクエストの例
 ```
-curl -X POST -H 'Content-Type: applicaton/json' -d '{"supports": ["going_out", "eating, "watching_tv", "toilet", "sleeping", "using_water"]}' http://endpoint/api/v1/supports
+curl -X POST -H 'Content-Type: applicaton/json' -d '{"supports": ["going_out", "eating, "watching_tv", "toilet", "sleeping", "using_water"]}' http://localhost:3001/api/v1/supports
 ```
 
 
@@ -108,7 +108,7 @@ PUT http://endpoint/api/v1/supports/id/[id]
 
 ### リクエストの例
 ```
-curl -X PUT -H 'Content-Type: applicaton/json' -d '{"supports": ["going_out", "eating, "watching_tv", "toilet", "sleeping", "using_water","bathing"]}' http://endpoint/api/v1/supports/id/601104c3466f63da01783f2
+curl -X PUT -H 'Content-Type: applicaton/json' -d '{"supports": ["going_out", "eating, "watching_tv", "toilet", "sleeping", "using_water","bathing"]}' http://localhost:3001/api/v1/supports/id/601104c3466f63da01783f2
 ```
 
 
@@ -131,7 +131,7 @@ DELETE http://endpoint/api/v1/supports/id/[_id]
 
 ### リクエストの例
 ```
-curl -X DELETE http://endpoint/api/v1/supports/id/601104c3466f63da01783f2
+curl -X DELETE http://localhost:3001/api/v1/supports/id/601104c3466f63da01783f2
 ```
 
 
