@@ -10,14 +10,6 @@ GET http://localhost:3001/api/v1/healthz
 
 
 
-### リクエストの例
-
-```
-curl http://localhost:3001/api/v1/healthz
-```
-
-
-
 ### レスポンスの例
 ```
 {
