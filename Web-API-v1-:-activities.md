@@ -129,7 +129,7 @@ curl http://localhost:3001/api/v1/activites/going_out
 
 ### リクエストの例
 **説明**
-クエリパラメータである **_article_id_** に対応する記事に対して投稿された全てのコメントを返す
+クエリパラメータである **_date_** によって指定された特定の日付に対する行動データを返す
 
 ```
 curl http://localhost:3001/api/v1/activites/going_out/date/2021-01-01
@@ -185,9 +185,10 @@ POST http://endpoint/api/v1/activities
 ```
 {
   "uid": 1000,
-  "date": "2021-01-02",
   "activity": "watching_tv",
-  "time": 10800, "count": 1,
+  "time": 10800,
+  "count": 1,
+  "date": "2021-01-02",
   "timestamp": [
     {
       "start": "09:00:00",
@@ -209,9 +210,8 @@ curl -X POST -H "Content-Type: application/json" -d '{"uid": 1000, "date": "2021
 
 
 ## コメントの更新
-下記に示すエンドポイントに対して**PUTメソッド**を送ることで、 **__id_** パラメータによって指定された特定のコメントを更新することができる
+下記に示すエンドポイントに対して**PUTメソッド**を送ることで、 **__id_** パラメータによって指定された宅内行動に関する行動データを更新することができる
 
-下記に示すエンドポイントに対して**POSTメソッド**を送ることで、宅内センシングシステムが検出した宅内行動に関する行動データを作成することができる
 
 ### エンドポイントの形式
 ```
@@ -231,13 +231,34 @@ PUT http://endpoint/api/v1/activities/id/[_id]
 ### リクエストボディの例
 ```
 {
-  "article_id": "e2be5aaa0ae44e507d4d8cd36adc4981935a8534f3ef37ec3827f1bfeb62c59a",
-  "article_url": "https://commpost.on-going.jp/",
-  "poster_name": "TESTER",
-  "text": "TEST"
+  "_id": "6058b5a2bb145019f89e3c10",
+
+  ],
+  "uid": 1000,
+  "activity": "watching_tv",
+  "time": 19800,
+  "count": 2,
+  "date": "2021-01-01"
+  "timestamp": [
+    {
+      "start": "07:30:00",
+      "end": "09:00:00",
+      "time": 9000
+    },
+    {
+      "start": "09:00:00",
+      "end": "12:00:00",
+      "time": 10800
+    }
+  ]
 }
 ```
 
+
+### リクエストの例
+```
+curl -X PUT http://localhost:3001/api/v1/activities/6058b5a2bb145019f89e3c10
+```
 
 
 &nbsp;
