@@ -1,7 +1,5 @@
 以下は本プログラムが提供するWeb APIのエンドポイントの詳細を記載したページリンクです。
 
-- [/supports](https://github.com/sosomasox/adl/wiki/Web-API-v1-:-supports)
+- [/todo](https://github.com/sosomasox/hbem/wiki/Web-API-v1-:-todo)
 
-- [/activities](https://github.com/sosomasox/adl/wiki/Web-API-v1-:-activities)
-
-- [/healthz](https://github.com/sosomasox/adl/wiki/Web-API-v1-:-healthz)
+- [/healthz](https://github.com/sosomasox/hbem/wiki/Web-API-v1-:-healthz)
